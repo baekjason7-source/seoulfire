@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울소방 탁구 훈련일지</title>
+<meta name="claude:search" content="서울소방 탁구 선수단 훈련일지. 달력으로 훈련·대회 일정을 보고 참석을 표시하며, 개인 훈련일지와 경기 전적을 기록하고 전국대회 준비 점검표와 출전 명단을 관리하는 휴대전화용 화면.">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="훈련일지">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<style>
+:root{--navy:#0f172a;--red:#d32f2f;--table:#14549c;--ink:#172033;--sub:#566378;--line:#dde3ea;--bg:#fff;--soft:#f3f5f8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+header{background:var(--navy);color:#fff}.in{max-width:760px;margin:0 auto;padding:0 16px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+header a{color:#cbd5e1;font-size:13px;text-decoration:none;display:block;padding:4px 0}header b{font-size:19px;line-height:1.2;display:block}
+.me{border:1px solid #475569;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700;color:#fff;flex:none}
+.hero{background:var(--table);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:8px;border:3px solid #ffffff4d}
+.hero .in{position:relative;z-index:1;padding-block:28px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-inline:26px}
+.hero h1{font-size:20px;line-height:1.25;margin:0 0 6px}.hero p{margin:0;font-size:14px;color:#dbeafe}.dday{font-size:40px;font-weight:800;line-height:1.05;flex:none;text-align:right}.dday.t{font-size:18px;line-height:1.3}
+main{max-width:760px;margin:0 auto;padding:18px 16px}
+h2{font-size:19px;margin:26px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}h2:first-child{margin-top:0}
+.btn{min-height:44px;border:1px solid #b9c3d0;border-radius:10px;padding:8px 16px;font-size:15px;font-weight:600;background:#fff}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.d{color:#b91c1c}.btn.full{width:100%}.row>.btn,td .btn,h2 .btn{flex:none;white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.sub{color:var(--sub);font-size:14px}.item{border-bottom:1px solid var(--line);padding:14px 0}.item:first-of-type{border-top:1px solid var(--line)}
+.item h3{font-size:16px;margin:0;line-height:1.35}.item p{margin:4px 0 0;font-size:15px;white-space:pre-line}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;background:var(--soft);color:#334155}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cal span{text-align:center;font-size:13px;color:var(--sub);padding:4px 0}
+.cal button{min-height:50px;border-radius:10px;font-weight:600;font-size:16px;padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cal .today{box-shadow:inset 0 0 0 2px var(--table)}.cal .on{background:var(--table);color:#fff}.cal .sun{color:#c62828}.cal .on.sun{color:#fff}
+.dots{display:flex;gap:3px;height:8px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}.on .dot{box-shadow:0 0 0 1.5px #fff}
+.mon{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.mon b{font-size:19px}.mon .btn{width:48px;padding:0}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--sub);margin-top:8px}.leg i{margin-right:5px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid #b9c3d0;border-radius:10px;overflow:hidden;margin-top:10px}
+.seg button{min-height:44px;font-size:15px;font-weight:600;border-left:1px solid #b9c3d0}.seg button:first-child{border-left:0}
+.seg .on{background:var(--navy);color:#fff}.seg .on.y{background:#14724a}.seg .on.n{background:#a52121}
+.bar{height:10px;background:#e3e8ef;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--table)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:inline-flex;align-items:center;min-height:44px;border:1px solid #b9c3d0;border-radius:22px;padding:0 14px;font-size:15px;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}.chips label:has(:checked){background:var(--navy);color:#fff;border-color:var(--navy)}.chips label:has(:focus-visible){outline:3px solid #f59e0b}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;color:var(--sub);text-align:left}th,td{padding:10px 4px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chk{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:48px;border-bottom:1px solid var(--line);padding:8px 0}
+.box{width:24px;height:24px;border:2px solid #7b8798;border-radius:6px;flex:none;display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}.done .box{background:#14724a;border-color:#14724a}.done .tx{color:var(--sub);text-decoration:line-through}
+.tabs{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}.tabs button{min-height:62px;font-size:13px;color:var(--sub);font-weight:600;padding:6px 0}
+.tabs svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tabs .on{color:var(--red)}
+dialog{border:0;padding:0;width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0;color:var(--ink);background:#fff}dialog::backdrop{background:#0f172a99}
+@media(min-width:620px){dialog{margin:auto;border-radius:18px}}
+dialog form{padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px}dialog h2{margin:0}
+.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:#3b475a;border:0;padding:0;margin:0}.f legend{padding:0;margin-bottom:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:46px;border:1px solid #9aa7b8;border-radius:10px;padding:9px 11px;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+.err{background:#fdeaea;color:#9b1c1c;padding:11px 16px;font-size:15px}.note{background:#fff4d6;color:#5f4300;padding:9px 16px;font-size:14px;text-align:center}
+.login{max-width:420px;margin:0 auto;display:grid;gap:14px;padding-top:12px}.login h2{margin:0}.names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}#toast.s{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">불러오는 중…</p></div>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+{
+/* ===== 설정 ===== 대회 사이트와 같은 Supabase 프로젝트를 쓰되, 훈련일지 전용 표(tr_docs)만 사용 */
+const URL_="https://kqoosiswimbdksmisjxj.supabase.co", KEY="sb_publishable_uzQUa9PHFOn7XxkaPWAgGQ_fQUrGkpl";
+const DEMO=location.hash==="#demo";
+
+const TYPES={"정기훈련":"#e8710a","교류전":"#1a9c6b","전지훈련":"#3b9be8","대회":"#d32f2f","기타":"#7b8798"};
+const SKILLS=["포핸드","백핸드","서브","리시브","풋워크","커트","블록","복식","실전 경기","체력"];
+const COND=["매우 나쁨","나쁨","보통","좋음","매우 좋음"];
+const $=s=>document.querySelector(s), app=$("#app"), dlg=$("#dlg");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const p2=n=>String(n).padStart(2,"0"), iso=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const today=()=>iso(new Date()), pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
+const plus=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const fd=s=>{if(!/^\d{4}-\d\d-\d\d$/.test(s||""))return"날짜 미정";const d=pd(s);return (d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+". ":"")+(d.getMonth()+1)+". "+d.getDate()+".("+"일월화수목금토"[d.getDay()]+")"};
+const ls={get(k){try{return localStorage.getItem("tr_"+k)||""}catch(e){return""}},set(k,v){try{v?localStorage.setItem("tr_"+k,v):localStorage.removeItem("tr_"+k)}catch(e){}}};
+
+const S={role:"",code:"",me:"",tab:"cal",ym:today().slice(0,7),day:today(),who:"all",err:"",D:{}};
+const all=k=>Object.entries(S.D[k]||{}).map(([id,d])=>({...d,id}));
+const get=(k,id)=>(S.D[k]||{})[id];
+const members=()=>all("member").filter(m=>!m.off).sort((a,b)=>a.name.localeCompare(b.name,"ko"));
+const nm=id=>(get("member",id)||{}).name||"(명단 제외)";
+const events=()=>all("event").sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+const admin=()=>S.role==="admin";
+const cfg=()=>get("cfg","main")||{title:"대회 정보 미입력"};
+
+/* ===== 저장 ===== */
+const MSG={BAD_CODE:"코드가 올바르지 않습니다.",NO_RIGHT:"운영진만 할 수 있습니다.",TOO_BIG:"내용이 너무 깁니다.",NO_DB:"아직 데이터베이스 설정 전입니다. 운영진이 schema-train.sql을 먼저 실행해야 합니다."};
+async function rpc(fn,body){let r;
+  try{r=await fetch(URL_+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)})}
+  catch(e){throw Error("인터넷 연결을 확인해 주세요.")}
+  if(r.ok){const t=await r.text();return t?JSON.parse(t):null}
+  const j=await r.json().catch(()=>({}));throw Error(r.status===404?MSG.NO_DB:(MSG[j.message]||"저장소 오류: "+(j.message||r.status)));}
+let busy=0,seq=0;
+async function load(code){const n=seq,r=DEMO?demoLoad(code):await rpc("tr_load",{p_code:code});
+  if(busy||n!==seq)return; const D={};for(const x of r.docs)(D[x.k]=D[x.k]||{})[x.i]=x.d;
+  S.D=D;S.role=r.role;S.code=code;}
+async function write(k,id,d){seq++;busy++;const old=get(k,id);S.D[k]=S.D[k]||{};d?S.D[k][id]=d:delete S.D[k][id];draw();
+  try{if(!DEMO)await(d?rpc("tr_save",{p_code:S.code,p_kind:k,p_id:id,p_data:d}):rpc("tr_del",{p_code:S.code,p_kind:k,p_id:id}));S.err="";return true}
+  catch(e){old?S.D[k][id]=old:delete S.D[k][id];S.err="저장되지 않았습니다. "+e.message;draw();return false}
+  finally{busy--}}
+const refresh=async()=>{if(!S.role||DEMO||busy||document.hidden)return;const b=JSON.stringify(S.D);
+  try{await load(S.code);if(S.err||JSON.stringify(S.D)!==b){S.err="";draw()}}catch(e){S.err=e.message;draw()}};
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("s");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("s"),2200)};
+
+/* ===== 집계 ===== */
+const wl=ms=>{const w=ms.filter(m=>+m.a>+m.b).length;return{n:ms.length,w,l:ms.length-w,r:ms.length?Math.round(w/ms.length*100):null}};
+const stat=id=>{const past=events().filter(e=>e.date<=today()&&e.type!=="기타"),at=past.filter(e=>(get("att",e.id+"|"+id)||{}).v==="y").length;
+  return{at,ev:past.length,ar:past.length?Math.round(at/past.length*100):null,lg:all("log").filter(l=>l.m===id).length,...wl(all("match").filter(m=>m.m===id||m.p===id))}};
+const pct=x=>x===null?"–":x+"%";
+const dday=()=>{const c=cfg();if(!c.date)return null;return Math.round((pd(c.date)-pd(today()))/864e5)};
+
+/* ===== 화면 ===== */
+const ICON={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',att:'<path d="M4 12l5 5L20 6"/>',log:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',rec:'<path d="M5 21V10M12 21V4M19 21v-8"/>',prep:'<path d="M5 21V4M5 4h13l-3 4 3 4H5"/>'};
+const TABS=[["cal","일정"],["att","참석"],["log","훈련일지"],["rec","전적"],["prep","대회준비"]];
+const dot=t=>`<i class="dot" style="background:${TYPES[t]||TYPES["기타"]}"></i>`;
+const hero=()=>{const c=cfg(),n=dday(),d=n===null?`<div class="dday t">대회일<br>확정 전</div>`:`<div class="dday">${n>0?"D-"+n:n===0?"D-Day":"D+"+-n}</div>`;
+  return `<div class="hero"><div class="in"><div><h1>${esc(c.title)}</h1><p>${c.date?fd(c.date)+(c.end&&c.end!==c.date?" ~ "+fd(c.end):"")+"<br>":""}${esc(c.place)}</p></div>${d}</div></div>`};
+const attBtns=e=>{const v=(get("att",e.id+"|"+S.me)||{}).v;return S.me?`<div class="seg" role="group" aria-label="내 참석 여부">${[["y","참석"],["n","불참"],["u","미정"]].map(([k,t])=>`<button data-a="att" data-id="${esc(e.id)}" data-v="${k}" aria-pressed="${v===k}" class="${v===k?"on "+k:""}">${t}</button>`).join("")}</div>`:""};
+const attSum=e=>{const g={y:[],n:[],u:[]},no=[];members().forEach(m=>{const v=(get("att",e.id+"|"+m.id)||{}).v;(g[v]||no).push(m.name)});return{...g,no}};
+const evCard=(e,full)=>{const s=attSum(e);return `<div class="item"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="grow"><h3>${dot(e.type)} ${esc(e.title)}</h3>
+  <p class="sub">${fd(e.date)} ${esc(e.time)}${e.place?" · "+esc(e.place):""}</p>${e.memo?`<p>${esc(e.memo)}</p>`:""}</div>${admin()?`<button class="btn" data-a="evEdit" data-id="${esc(e.id)}">수정</button>`:""}</div>
+  ${attBtns(e)}<p class="sub">참석 <b>${s.y.length}</b>${full&&s.y.length?" ("+esc(s.y.join(", "))+")":""} · 불참 ${s.n.length} · 미정 ${s.u.length} · 미응답 ${s.no.length}${full&&admin()&&s.no.length?" ("+esc(s.no.join(", "))+")":""}</p></div>`};
+const empty=t=>`<p class="sub" style="padding:18px 0">${t}</p>`;
+
+const V={
+cal(){const[y,m]=S.ym.split("-").map(Number),first=new Date(y,m-1,1).getDay(),last=new Date(y,m,0).getDate(),by={};events().forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
+  let g="";for(let i=0;i<first;i++)g+="<i></i>";
+  for(let d=1;d<=last;d++){const k=S.ym+"-"+p2(d),ev=by[k]||[];g+=`<button data-a="day" data-d="${k}" aria-label="${m}월 ${d}일${ev.length?", 일정 "+ev.length+"건":""}" class="${k===S.day?"on ":""}${k===today()?"today ":""}${(first+d-1)%7===0?"sun":""}">${d}<span class="dots" style="padding:0">${[...new Set(ev.map(e=>e.type))].slice(0,4).map(dot).join("")}</span></button>`}
+  const sel=by[S.day]||[],next=events().filter(e=>e.date>today()&&e.date!==S.day).slice(0,3);
+  return `<div class="mon"><button class="btn" data-a="mv" data-n="-1" aria-label="이전 달">‹</button><b>${y}. ${m}.</b><button class="btn" data-a="mv" data-n="1" aria-label="다음 달">›</button></div>
+  <div class="cal">${[..."일월화수목금토"].map(x=>`<span>${x}</span>`).join("")}${g}</div><div class="leg">${Object.keys(TYPES).map(t=>`<span>${dot(t)}${t}</span>`).join("")}</div>
+  <h2>${fd(S.day)}${admin()?`<button class="btn p" data-a="evNew">일정 추가</button>`:""}</h2>${sel.length?sel.map(e=>evCard(e)).join(""):empty("등록된 일정이 없습니다.")}
+  ${next.length?`<h2>다가오는 일정</h2>${next.map(e=>evCard(e)).join("")}`:""}`},
+att(){const up=events().filter(e=>e.date>=today()),ms=members();
+  return `<h2>참석 여부</h2>${up.length?up.slice(0,20).map(e=>evCard(e,1)).join(""):empty("앞으로 예정된 일정이 없습니다.")}
+  <h2>참석률</h2>${ms.length?`<table><tr><th>이름</th><th>지난 일정 대비</th><th class="n">참석</th></tr>${ms.map(m=>({m,s:stat(m.id)})).sort((a,b)=>(b.s.ar||0)-(a.s.ar||0)).map(({m,s})=>`<tr><td>${esc(m.name)}</td><td style="width:45%"><div class="bar"><i style="width:${s.ar||0}%"></i></div></td><td class="n">${s.at}/${s.ev}회 · ${pct(s.ar)}</td></tr>`).join("")}</table>`:empty("선수 명단이 없습니다.")}`},
+log(){const L=all("log").filter(l=>S.who==="all"||l.m===S.me).sort((a,b)=>b.date.localeCompare(a.date)||String(b.at).localeCompare(String(a.at)));
+  const wk=all("log").filter(l=>l.m===S.me&&l.date>plus(today(),-30)),min=wk.reduce((s,l)=>s+(+l.min||0),0);
+  return `<h2>훈련일지${S.me?`<button class="btn p" data-a="logNew">일지 쓰기</button>`:""}</h2>
+  ${S.me?`<p class="sub" style="margin:0">최근 30일 내 훈련 ${wk.length}회 · ${Math.floor(min/60)}시간 ${min%60}분</p>`:""}
+  <div class="seg" style="margin-bottom:12px"><button data-a="who" data-v="all" class="${S.who==="all"?"on":""}">선수단 전체</button><button data-a="who" data-v="me" class="${S.who==="me"?"on":""}">내 일지</button></div>
+  ${L.length?L.slice(0,60).map(l=>`<div class="item"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="grow"><h3>${esc(nm(l.m))}</h3><p class="sub">${fd(l.date)} · ${+l.min||0}분 · 컨디션 ${COND[l.c-1]||"–"}</p></div>${l.m===S.me||admin()?`<button class="btn" data-a="logEdit" data-id="${esc(l.id)}">수정</button>`:""}</div>
+  ${(l.s||[]).length?`<div class="row" style="margin-top:8px;gap:5px">${l.s.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`:""}
+  ${[["잘된 점",l.good],["보완할 점",l.fix],["다음 목표",l.next]].filter(x=>x[1]).map(([t,x])=>`<p><b>${t}</b> ${esc(x)}</p>`).join("")}</div>`).join(""):empty("아직 작성된 일지가 없습니다.")}`},
+rec(){const M=all("match").sort((a,b)=>b.date.localeCompare(a.date)||String(b.at).localeCompare(String(a.at))),my=wl(M.filter(m=>m.m===S.me||m.p===S.me)),ms=members();
+  return `<h2>경기 전적${S.me?`<button class="btn p" data-a="recNew">결과 입력</button>`:""}</h2>
+  ${S.me?`<p style="margin:0;font-size:18px">내 전적 <b>${my.w}승 ${my.l}패</b> · 승률 <b>${pct(my.r)}</b></p>`:""}
+  <h2>선수별 전적</h2><table><tr><th>이름</th><th class="n">경기</th><th class="n">승</th><th class="n">패</th><th class="n">승률</th></tr>${ms.map(m=>({m,s:stat(m.id)})).sort((a,b)=>(b.s.r??-1)-(a.s.r??-1)||b.s.n-a.s.n).map(({m,s})=>`<tr><td>${esc(m.name)} <span class="sub">${esc(m.div)}</span></td><td class="n">${s.n}</td><td class="n">${s.w}</td><td class="n">${s.l}</td><td class="n"><b>${pct(s.r)}</b></td></tr>`).join("")}</table>
+  <h2>최근 경기</h2>${M.length?M.slice(0,60).map(m=>{const w=+m.a>+m.b;return `<div class="item"><div class="row" style="flex-wrap:nowrap"><div class="grow"><h3>${esc(nm(m.m))}${m.p?" · "+esc(nm(m.p)):""} <span style="color:${w?"#14724a":"#a52121"}">${+m.a} : ${+m.b} ${w?"승":"패"}</span></h3>
+  <p class="sub">상대 ${esc(m.opp)} · ${esc(m.kind)} · ${esc(m.ev)} · ${fd(m.date)}</p>${m.memo?`<p>${esc(m.memo)}</p>`:""}</div>${m.m===S.me||admin()?`<button class="btn" data-a="recEdit" data-id="${esc(m.id)}">수정</button>`:""}</div></div>`}).join(""):empty("입력된 경기가 없습니다.")}`},
+prep(){const c=cfg(),C=all("check").sort((a,b)=>(a.n||0)-(b.n||0)),dn=C.filter(x=>x.ok).length,O=all("order").sort((a,b)=>(a.n||0)-(b.n||0)),ms=members(),A=admin(),ed=(a,id)=>A?`<button class="btn" data-a="${a}" data-id="${esc(id)}">수정</button>`:"";
+  return `<h2>대회 정보${A?`<button class="btn" data-a="cfgEdit">수정</button>`:""}</h2><table>${[["대회",c.title],["일자",c.date?fd(c.date)+(c.end&&c.end!==c.date?" ~ "+fd(c.end):""):"확정 전"],["장소",c.place],["주소",c.addr],["시설",c.info]].filter(x=>x[1]).map(([a,b])=>`<tr><th style="width:56px">${a}</th><td>${esc(b)}</td></tr>`).join("")}</table>
+  <h2>준비 점검표 ${C.length?`<span class="sub">${dn}/${C.length} 완료</span>`:""}</h2><div class="bar" style="margin-bottom:6px"><i style="width:${C.length?dn/C.length*100:0}%"></i></div>
+  ${C.map(x=>`<div class="row" style="flex-wrap:nowrap"><button class="chk ${x.ok?"done":""}" data-a="chk" data-id="${esc(x.id)}" aria-pressed="${!!x.ok}" ${A?"":"disabled"}><span class="box">${x.ok?"✓":""}</span><span class="tx">${esc(x.t)}${x.who||x.due?`<br><span class="sub">${esc(x.who)}${x.who&&x.due?" · ":""}${x.due?fd(x.due)+"까지":""}</span>`:""}</span></button>${ed("chkEdit",x.id)}</div>`).join("")}${A?`<button class="btn full" style="margin-top:10px" data-a="chkNew">점검 항목 추가</button>`:""}
+  <h2>출전 명단</h2>${O.length?`<table><tr><th>종목</th><th>선수</th>${A?"<th></th>":""}</tr>${O.map(o=>`<tr><td><b>${esc(o.t)}</b></td><td>${esc((o.ms||[]).map(nm).join(", "))}${o.memo?`<br><span class="sub">${esc(o.memo)}</span>`:""}</td>${A?`<td class="n">${ed("ordEdit",o.id)}</td>`:""}</tr>`).join("")}</table>`:empty("출전 명단 확정 전입니다.")}${A?`<button class="btn full" style="margin-top:10px" data-a="ordNew">출전 종목 추가</button>`:""}
+  <h2>선수단 ${ms.length}명${A?`<button class="btn" data-a="csv">엑셀용 내려받기</button>`:""}</h2><p class="sub" style="margin:0">선발 참고용 집계입니다.</p><table><tr><th>이름</th><th class="n">참석률</th><th class="n">일지</th><th class="n">승률</th>${A?"<th></th>":""}</tr>${ms.map(m=>{const s=stat(m.id);return `<tr><td>${esc(m.name)}<br><span class="sub">${esc([m.org,m.div].filter(Boolean).join(" "))}</span></td><td class="n">${pct(s.ar)}</td><td class="n">${s.lg}건</td><td class="n">${pct(s.r)}</td>${A?`<td class="n">${ed("memEdit",m.id)}</td>`:""}</tr>`}).join("")}</table>${A?`<button class="btn full" style="margin-top:10px" data-a="memNew">선수 추가</button>`:""}`}
+};
+function draw(){
+  const head=`<header><div class="in"><div>${DEMO?"":`<a href="../">‹ 대회 사이트</a>`}<b>서울소방 탁구 훈련일지</b></div>${S.role?`<button class="me" data-a="me">${S.me?esc(nm(S.me)):"이름 선택"}${admin()?" · 운영진":""}</button>`:""}</div></header>${DEMO?`<div class="note">시범 화면 · 선수와 기록은 가상이며 입력 내용은 저장되지 않습니다</div>`:""}${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}`;
+  if(!S.role){app.innerHTML=head+`<main><form class="login" data-f="login"><h2>선수단 입장</h2><label class="f">팀 코드<input name="code" type="password" autocomplete="current-password" required></label><button class="btn p">입장</button><p class="sub">팀 코드는 운영진에게 문의하세요. 이 기기에서는 한 번만 입력하면 됩니다.</p></form></main>`;return}
+  app.innerHTML=head+(S.tab==="cal"||S.tab==="prep"?hero():"")+`<main>${V[S.tab]()}</main><nav class="tabs"><div>${TABS.map(([k,t])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}" ${S.tab===k?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${t}</button>`).join("")}</div></nav>`;
+}
+
+/* ===== 입력 창 ===== */
+const F=(l,h)=>`<label class="f">${l}${h}</label>`, inp=(n,v,x="")=>`<input name="${n}" value="${esc(v)}" ${x}>`, ta=(n,v,x="")=>`<textarea name="${n}" maxlength="1000" ${x}>${esc(v)}</textarea>`;
+const sel=(n,v,o)=>`<select name="${n}">${o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${esc(a)}" ${a===v?"selected":""}>${esc(b)}</option>`}).join("")}</select>`;
+const chips=(l,n,o,v,t="checkbox")=>`<fieldset class="f"><legend>${l}</legend><div class="chips">${o.map(([a,b])=>`<label><input type="${t}" name="${n}" value="${esc(a)}" ${v.includes(a)?"checked":""}>${esc(b)}</label>`).join("")}</div></fieldset>`;
+let onSave=null,onDel=null;
+function sheet(title,body,save,del,label="저장"){onSave=save;onDel=del;
+  dlg.innerHTML=`<form data-f="sheet"><h2>${title}<button type="button" class="btn" data-a="close">닫기</button></h2>${body}${save?`<button class="btn p">${label}</button>`:""}${del?`<button type="button" class="btn d" data-a="del">${del.label||"삭제"}</button>`:""}</form>`;if(!dlg.open)dlg.showModal()}
+const done=async(p,m="저장했습니다.")=>{dlg.close();if(await p)toast(m)};
+const mo=()=>members().map(m=>[m.id,m.name]);
+const evSheet=id=>{const e=get("event",id)||{type:"정기훈련",date:S.day,time:"19:00"};
+  sheet(id?"일정 수정":"일정 추가",`${id?"":`<details><summary style="padding:8px 0;font-weight:600">밴드·카톡 공지 붙여넣어 자동 입력</summary>${ta("paste","",'placeholder="공지 내용을 붙여넣으면 날짜·시간·장소를 채웁니다"')}</details>`}
+  ${chips("구분","type",Object.keys(TYPES).map(t=>[t,t]),[e.type],"radio")}${F("일정명",inp("title",e.title,'required maxlength="60" placeholder="예: 수요 정기훈련"'))}<div class="two">${F("날짜",inp("date",e.date,'type="date" required'))}${F("시간",inp("time",e.time,'type="time"'))}</div>${F("장소",inp("place",e.place,'maxlength="80"'))}${F("안내 사항",ta("memo",e.memo))}${id?"":F("매주 반복",sel("rep","1",[["1","반복 없음"],["4","4주"],["8","8주"],["12","12주"],["24","24주"]]))}`,
+  async f=>{const b={type:f.get("type")||"기타",title:f.get("title").trim(),date:f.get("date"),time:f.get("time"),place:f.get("place").trim(),memo:f.get("memo").trim()};dlg.close();
+    if(id){if(await write("event",id,b))toast("저장했습니다.")}else{let ok=0;const n=+f.get("rep");for(let i=0;i<n;i++){if(!await write("event",uid(),{...b,date:plus(b.date,7*i)}))break;ok++}if(ok)toast(ok+"건 등록했습니다.")}},
+  id&&(()=>done(write("event",id,null),"삭제했습니다.")))};
+/* 공지문에서 날짜·시간·장소 추출 */
+const parseNotice=t=>{const r={};let m;
+  if(m=t.match(/(\d{4})\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})/))r.date=m[1]+"-"+p2(m[2])+"-"+p2(m[3]);
+  else if(m=t.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/)){const y=new Date().getFullYear(),d=y+"-"+p2(m[1])+"-"+p2(m[2]);r.date=d<plus(today(),-60)?(y+1)+d.slice(4):d}
+  if(m=t.match(/(오전|오후)?\s*(\d{1,2})\s*(?::\s*(\d{2})|시(?!도)\s*(?:(\d{1,2})\s*분|(반))?)/)){let h=+m[2];if(m[1]==="오후"&&h<12)h+=12;if(m[1]==="오전"&&h===12)h=0;if(h<24)r.time=p2(h)+":"+p2(m[3]||m[4]||(m[5]?30:0))}
+  if(m=t.match(/장\s*소\s*[:：]\s*([^\n]+)/))r.place=m[1].trim().slice(0,80);
+  const l=t.split("\n").map(x=>x.replace(/[^\p{L}\p{N}\s()·~.-]/gu,"").trim()).find(Boolean);if(l)r.title=l.replace(/\s*(공지|안내)$/,"").slice(0,60);
+  if(/리그|대회|개인전|단체전/.test(t))r.type="대회";return r};
+const logSheet=id=>{const l=get("log",id)||{date:today(),min:120,c:3,s:[]};
+  sheet(id?"일지 수정":"훈련일지 쓰기",`<div class="two">${F("훈련일",inp("date",l.date,'type="date" required'))}${F("훈련 시간(분)",inp("min",l.min,'type="number" inputmode="numeric" min="0" max="1000" step="10" required'))}</div>
+  ${chips("훈련 내용","s",SKILLS.map(x=>[x,x]),l.s||[])}${chips("컨디션","c",COND.map((x,i)=>[String(i+1),x]),[String(l.c)],"radio")}${F("잘된 점",ta("good",l.good))}${F("보완할 점",ta("fix",l.fix))}${F("다음 훈련 목표",ta("next",l.next))}<p class="sub" style="margin:0">일지는 선수단 전체가 볼 수 있습니다.</p>`,
+  f=>done(write("log",id||uid(),{m:l.m||S.me,date:f.get("date"),min:+f.get("min"),s:f.getAll("s"),c:+f.get("c"),good:f.get("good").trim(),fix:f.get("fix").trim(),next:f.get("next").trim(),at:l.at||new Date().toISOString()})),id&&(()=>done(write("log",id,null),"삭제했습니다.")))};
+const recSheet=id=>{const m=get("match",id)||{date:today(),kind:"단식",m:S.me,a:3,b:0},n=["0","1","2","3","4"];
+  sheet(id?"경기 수정":"경기 결과 입력",`<div class="two">${F("경기일",inp("date",m.date,'type="date" required'))}${F("종목",sel("kind",m.kind,["단식","복식","단체전 단식","단체전 복식","연습경기"]))}</div>${F("대회·리그명",inp("ev",m.ev,'required maxlength="60" list="evs"'))}<datalist id="evs">${[...new Set([...events().filter(e=>e.type==="대회"||e.type==="교류전").map(e=>e.title),...all("match").map(x=>x.ev)])].map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+  <div class="two">${F("선수",sel("m",m.m,mo()))}${F("복식 동료",sel("p",m.p||"",[["","없음"],...mo()]))}</div>${F("상대(이름·소속·부수)",inp("opp",m.opp,'required maxlength="60"'))}<div class="two">${F("우리 세트",sel("a",String(m.a),n))}${F("상대 세트",sel("b",String(m.b),n))}</div>${F("경기 메모",ta("memo",m.memo))}`,
+  f=>{if(f.get("a")===f.get("b"))return toast("세트 수가 같으면 승패를 정할 수 없습니다.");if(f.get("p")===f.get("m"))return toast("복식 동료는 다른 선수로 골라 주세요.");
+    return done(write("match",id||uid(),{date:f.get("date"),kind:f.get("kind"),ev:f.get("ev").trim(),m:f.get("m"),p:f.get("p"),opp:f.get("opp").trim(),a:+f.get("a"),b:+f.get("b"),memo:f.get("memo").trim(),at:m.at||new Date().toISOString()}))},id&&(()=>done(write("match",id,null),"삭제했습니다.")))};
+const memSheet=id=>{const m=get("member",id)||{};sheet(id?"선수 수정":"선수 추가",`${F("이름",inp("name",m.name,'required maxlength="20"'))}${F("소속",inp("org",m.org,'maxlength="40" placeholder="예: 종로소방서"'))}${F("부수",sel("div",m.div||"",[["","미정"],"1부","2부","3부","4부","5부","6부"]))}`,
+  f=>done(write("member",id||uid(),{name:f.get("name").trim(),org:f.get("org").trim(),div:f.get("div")})),id&&Object.assign(()=>done(write("member",id,{...m,off:true}),"명단에서 제외했습니다."),{label:"명단에서 제외"}))};
+const chkSheet=id=>{const c=get("check",id)||{};sheet(id?"점검 항목 수정":"점검 항목 추가",`${F("할 일",inp("t",c.t,'required maxlength="80"'))}<div class="two">${F("담당",inp("who",c.who,'maxlength="30"'))}${F("기한",inp("due",c.due,'type="date"'))}</div>`,f=>done(write("check",id||uid(),{...c,n:c.n||Date.now(),t:f.get("t").trim(),who:f.get("who").trim(),due:f.get("due")})),id&&(()=>done(write("check",id,null),"삭제했습니다.")))};
+const ordSheet=id=>{const o=get("order",id)||{ms:[]};sheet(id?"출전 명단 수정":"출전 종목 추가",`${F("종목",inp("t",o.t,'required maxlength="40" placeholder="예: 단체전 1단식"'))}${chips("선수","ms",mo(),o.ms||[])}${F("비고",inp("memo",o.memo,'maxlength="80"'))}`,f=>done(write("order",id||uid(),{n:o.n||Date.now(),t:f.get("t").trim(),ms:f.getAll("ms"),memo:f.get("memo").trim()})),id&&(()=>done(write("order",id,null),"삭제했습니다.")))};
+const cfgSheet=()=>{const c=cfg();sheet("대회 정보 수정",`${F("대회명",inp("title",c.title,'required maxlength="60"'))}<div class="two">${F("시작일",inp("date",c.date,'type="date"'))}${F("종료일",inp("end",c.end,'type="date"'))}</div>${F("장소",inp("place",c.place))}${F("주소",inp("addr",c.addr))}${F("시설 정보",inp("info",c.info))}`,f=>done(write("cfg","main",Object.fromEntries(f))))};
+const meSheet=()=>sheet("내 정보",`${members().length?`<p class="sub" style="margin:0">이름을 고르면 참석·일지·전적이 그 이름으로 기록됩니다.</p><div class="names">${members().map(m=>`<button type="button" class="btn ${m.id===S.me?"p":""}" data-a="pick" data-id="${esc(m.id)}">${esc(m.name)}</button>`).join("")}</div>`:`<p class="sub" style="margin:0">등록된 선수가 없습니다. 운영진으로 전환한 뒤 [대회준비]에서 선수를 추가하세요.</p>`}
+  ${admin()?"":F("운영진 전환",inp("code","",'type="password" autocomplete="off" placeholder="운영진 코드"'))}<button type="button" class="btn" data-a="out">이 기기에서 나가기</button>`,
+  admin()?null:async f=>{if(!f.get("code"))return;try{await load(f.get("code"));ls.set("code",S.code);dlg.close();draw();toast(admin()?"운영진으로 전환했습니다.":"선수단으로 입장했습니다.")}catch(e){toast(e.message)}},null,"운영진으로 전환");
+function csv(){if(DEMO)return toast("시범 화면에서는 내려받을 수 없습니다.");const q=x=>{x=String(x??"");if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};
+  const R=[["이름","소속","부수","참석","일정","참석률(%)","일지","경기","승","패","승률(%)"],...members().map(m=>{const s=stat(m.id);return[m.name,m.org,m.div,s.at,s.ev,s.ar,s.lg,s.n,s.w,s.l,s.r]})];
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+R.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"}));a.download="선수단현황_"+today()+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+
+/* ===== 동작 ===== */
+const ACT={tab:b=>{S.tab=b.dataset.v;draw();scrollTo(0,0)},day:b=>{S.day=b.dataset.d;draw()},mv:b=>{const[y,m]=S.ym.split("-").map(Number);S.ym=iso(new Date(y,m-1+ +b.dataset.n,1)).slice(0,7);S.day=S.ym===today().slice(0,7)?today():S.ym+"-01";draw()},
+  who:b=>{S.who=b.dataset.v;draw()},att:b=>{const k=b.dataset.id+"|"+S.me,o=(get("att",k)||{}).v;write("att",k,o===b.dataset.v?null:{v:b.dataset.v})},chk:b=>{const c=get("check",b.dataset.id);write("check",b.dataset.id,{...c,ok:!c.ok})},
+  evNew:()=>evSheet(),evEdit:b=>evSheet(b.dataset.id),logNew:()=>logSheet(),logEdit:b=>logSheet(b.dataset.id),recNew:()=>recSheet(),recEdit:b=>recSheet(b.dataset.id),memNew:()=>memSheet(),memEdit:b=>memSheet(b.dataset.id),chkNew:()=>chkSheet(),chkEdit:b=>chkSheet(b.dataset.id),ordNew:()=>ordSheet(),ordEdit:b=>ordSheet(b.dataset.id),cfgEdit:cfgSheet,me:meSheet,csv,
+  close:()=>dlg.close(),pick:b=>{S.me=b.dataset.id;ls.set("me",S.me);dlg.close();draw()},out:()=>{ls.set("code","");ls.set("me","");dlg.close();Object.assign(S,{role:"",code:"",me:"",D:{}});seq++;draw()},
+  del:b=>{if(b.dataset.sure)return onDel();b.dataset.sure=1;b.textContent="한 번 더 누르면 "+(onDel.label||"삭제")+"합니다"}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)ACT[b.dataset.a](b)});
+document.addEventListener("input",e=>{if(e.target.name!=="paste")return;const r=parseNotice(e.target.value),f=e.target.form;for(const k of["title","date","time","place"])if(r[k])f.elements[k].value=r[k];if(r.type)f.querySelector(`[name=type][value="${r.type}"]`).checked=true});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.target),bt=e.target.querySelector(".btn.p");
+  if(e.target.dataset.f==="login"){bt.disabled=true;try{await load(f.get("code"));ls.set("code",S.code);S.err="";draw();meSheet()}catch(x){S.err=x.message;draw()}}
+  else if(onSave)onSave(f)});
+document.addEventListener("visibilitychange",refresh);setInterval(refresh,30000);
+
+/* ===== 시범 자료(가상) ===== */
+function demoLoad(){const T=today(),d=[],a=(k,i,x)=>d.push({k,i,d:x}),N=["강선수","김선수","박선수","이선수","정선수","최선수"],dv=["2부","3부","1부","4부","3부","5부"];
+  a("cfg","main",{title:"제9회 소방청장배 전국소방체전",date:"",end:"",place:"울주종합체육센터",addr:"울산 울주군 삼남읍 향교로 113",info:"실내 50면 · 주차 574면 · 수용 1,102명 · 예선·본선"});
+  N.forEach((n,i)=>a("member","m"+i,{name:n,org:"○○소방서",div:dv[i]}));
+  a("event","w",{type:"대회",title:"위너리그 토요일 개인전",date:"2026-12-19",time:"11:00",place:"힐링탁구클럽 (구로구 구로동 685-140)",memo:"1호선 구일역 도보 5분. 지정 구획 외 주차 시 견인 주의"});
+  const w=(pd(T).getDay()-3+7)%7;for(let i=-4;i<5;i++){const x=plus(T,-w+7*i);a("event","t"+i,{type:i===2?"교류전":"정기훈련",title:i===2?"타 시도 교류전":"수요 정기훈련",date:x,time:"19:00",place:"훈련장 미정"});if(x<=plus(T,7))N.forEach((_,j)=>{if((i+j+9)%4)a("att","t"+i+"|m"+j,{v:"y"});else if(j%2)a("att","t"+i+"|m"+j,{v:"n"})})}
+  a("log","l1",{m:"m1",date:plus(T,-1),min:120,s:["서브","리시브","실전 경기"],c:4,good:"짧은 서브 뒤 3구 공격 연결",fix:"긴 커트 서브 리시브가 자주 뜸",next:"리시브 30분 집중",at:"2"});a("log","l2",{m:"m0",date:plus(T,-8),min:90,s:["풋워크","포핸드"],c:3,good:"",fix:"포핸드 전환 속도",next:"좌우 이동 10분 5회",at:"1"});
+  [["m1","",3,1,"단식"],["m0","m1",2,3,"복식"],["m2","",3,0,"단식"],["m1","",3,2,"단식"],["m3","",1,3,"단식"]].forEach(([m,p,x,y,k],i)=>a("match","r"+i,{date:plus(T,-5-i*6),kind:k,ev:"연습 리그",m,p,opp:"상대 선수 "+(i+1),a:x,b:y,at:String(i)}));
+  ["대회 일정·요강 확정 공문 확인","대표선수 선발 기준 확정","대표선수 선발 및 명단 확정","참가 신청서 제출","경기장 현지 확인(탁구대·바닥·조명)","출장·근무 조정 협의","숙소·차량 예약","경기복·용품 준비"].forEach((t,i)=>a("check","c"+i,{t,n:i+1,ok:i===1}));
+  return{role:"admin",docs:d}}
+
+(async()=>{const c=DEMO?"demo":ls.get("code");S.me=DEMO?"m1":ls.get("me");if(c)try{await load(c)}catch(e){S.err=e.message}if(S.role&&!get("member",S.me))S.me="";draw()})();
+}
+</script>
+</body>
+</html>
