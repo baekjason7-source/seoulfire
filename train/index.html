@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>서울소방 탁구 훈련일지</title>
+<title>소방청장배 · 서울소방탁구동호회</title>
 <meta name="claude:search" content="서울소방 탁구 선수단 훈련일지. 달력으로 훈련·대회 일정을 보고 참석을 표시하며, 개인 훈련일지와 경기 전적을 기록하고 전국대회 준비 점검표와 출전 명단을 관리하는 휴대전화용 화면.">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="훈련일지">
+<meta name="apple-mobile-web-app-title" content="소방청장배">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <style>
@@ -164,7 +164,7 @@ prep(){const c=cfg(),C=all("check").sort((a,b)=>(a.n||0)-(b.n||0)),dn=C.filter(x
   <h2>선수단 ${ms.length}명${A?`<button class="btn" data-a="csv">엑셀용 내려받기</button>`:""}</h2><p class="sub" style="margin:0">선발 참고용 집계입니다.</p><table><tr><th>이름</th><th class="n">참석률</th><th class="n">일지</th><th class="n">승률</th>${A?"<th></th>":""}</tr>${ms.map(m=>{const s=stat(m.id);return `<tr><td>${esc(m.name)}<br><span class="sub">${esc([m.org,m.div].filter(Boolean).join(" "))}</span></td><td class="n">${pct(s.ar)}</td><td class="n">${s.lg}건</td><td class="n">${pct(s.r)}</td>${A?`<td class="n">${ed("memEdit",m.id)}</td>`:""}</tr>`}).join("")}</table>${A?`<button class="btn full" style="margin-top:10px" data-a="memNew">선수 추가</button>`:""}`}
 };
 function draw(){
-  const head=`<header><div class="in"><div>${DEMO?"":`<a href="../">‹ 대회 사이트</a>`}<b>서울소방 탁구 훈련일지</b></div>${S.role?`<button class="me" data-a="me">${S.me?esc(nm(S.me)):"이름 선택"}${admin()?" · 운영진":""}</button>`:""}</div></header>${DEMO?`<div class="note">시범 화면 · 선수와 기록은 가상이며 입력 내용은 저장되지 않습니다</div>`:""}${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}`;
+  const head=`<header><div class="in"><div>${DEMO?"":`<a href="../">‹ 서울소방탁구동호회</a>`}<b>소방청장배</b></div>${S.role?`<button class="me" data-a="me">${S.me?esc(nm(S.me)):"이름 선택"}${admin()?" · 운영진":""}</button>`:""}</div></header>${DEMO?`<div class="note">시범 화면 · 선수와 기록은 가상이며 입력 내용은 저장되지 않습니다</div>`:""}${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}`;
   if(!S.role){app.innerHTML=head+`<main><form class="login" data-f="login"><h2>선수단 입장</h2><label class="f">팀 코드<input name="code" type="password" autocomplete="current-password" required></label><button class="btn p">입장</button><p class="sub">팀 코드는 운영진에게 문의하세요. 이 기기에서는 한 번만 입력하면 됩니다.</p></form></main>`;return}
   app.innerHTML=head+(S.tab==="cal"||S.tab==="prep"?hero():"")+`<main>${V[S.tab]()}</main><nav class="tabs"><div>${TABS.map(([k,t])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?"on":""}" ${S.tab===k?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${t}</button>`).join("")}</div></nav>`;
 }
